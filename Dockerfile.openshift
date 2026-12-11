@@ -5,6 +5,7 @@ ENV CGO_ENABLED=1
 ENV GO111MODULE=on
 RUN go build -mod vendor -ldflags '-s -w' -o bin/whereabouts     cmd/whereabouts.go
 RUN go build -mod vendor -ldflags '-s -w' -o bin/ip-control-loop cmd/controlloop/controlloop.go
+RUN go build -mod vendor -ldflags '-s -w' -o bin/ip-reconciler cmd/reconciler/main.go
 RUN go build -mod vendor -ldflags '-s -w' -o bin/node-slice-controller cmd/nodeslicecontroller/node_slice_controller.go
 WORKDIR /
 
@@ -14,6 +15,7 @@ RUN mkdir -p /usr/src/whereabouts/images && \
 COPY --from=rhel9 /go/src/github.com/openshift/whereabouts/entrypoint.sh       /usr/src/whereabouts/bin
 COPY --from=rhel9 /go/src/github.com/openshift/whereabouts/bin/whereabouts     /usr/src/whereabouts/bin
 COPY --from=rhel9 /go/src/github.com/openshift/whereabouts/bin/ip-control-loop /usr/src/whereabouts/bin
+COPY --from=rhel9 /go/src/github.com/openshift/whereabouts/bin/ip-reconciler   /usr/src/whereabouts/bin
 COPY --from=rhel9 /go/src/github.com/openshift/whereabouts/bin/node-slice-controller /usr/src/whereabouts/bin
 
 LABEL org.opencontainers.image.source https://github.com/openshift/whereabouts
